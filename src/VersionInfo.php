@@ -35,6 +35,7 @@ final class VersionInfo{
 		public const IS_DEVELOPMENT_BUILD = false;
 		public const BUILD_CHANNEL = "stable";
 		public const GITHUB_URL = "https://github.com/QXRND/PocketMine-MP";
+		public const DISCORD_URL = "https://discord.gg/qhUXn72rGB";
 
 	/**
 	 * PocketMine-MP-specific version ID for world data. Used to determine what fixes need to be applied to old world
