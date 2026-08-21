@@ -52,32 +52,23 @@ class VersionCommand extends VanillaCommand{
 
 	public function execute(CommandSender $sender, string $commandLabel, array $args){
 		if(count($args) === 0){
-			$sender->sendMessage(KnownTranslationFactory::pocketmine_command_version_serverSoftwareName(
-				TextFormat::GREEN . VersionInfo::NAME . TextFormat::RESET
-			));
 			$versionColor = VersionInfo::IS_DEVELOPMENT_BUILD ? TextFormat::YELLOW : TextFormat::GREEN;
-			$sender->sendMessage(KnownTranslationFactory::pocketmine_command_version_serverSoftwareVersion(
-				$versionColor . VersionInfo::VERSION()->getFullVersion() . TextFormat::RESET,
-				TextFormat::GREEN . VersionInfo::GIT_HASH() . TextFormat::RESET
-			));
-			$sender->sendMessage(KnownTranslationFactory::pocketmine_command_version_minecraftVersion(
-				TextFormat::GREEN . ProtocolInfo::MINECRAFT_VERSION_NETWORK . TextFormat::RESET,
-				TextFormat::GREEN . ProtocolInfo::CURRENT_PROTOCOL . TextFormat::RESET
-			));
-			$sender->sendMessage(KnownTranslationFactory::pocketmine_command_version_phpVersion(TextFormat::GREEN . PHP_VERSION . TextFormat::RESET));
-
 			$jitMode = Utils::getOpcacheJitMode();
-			if($jitMode !== null){
-				if($jitMode !== 0){
-					$jitStatus = KnownTranslationFactory::pocketmine_command_version_phpJitEnabled(sprintf("CRTO: %d", $jitMode));
-				}else{
-					$jitStatus = KnownTranslationFactory::pocketmine_command_version_phpJitDisabled();
-				}
-			}else{
-				$jitStatus = KnownTranslationFactory::pocketmine_command_version_phpJitNotSupported();
-			}
-			$sender->sendMessage(KnownTranslationFactory::pocketmine_command_version_phpJitStatus($jitStatus->format(TextFormat::GREEN, TextFormat::RESET)));
-			$sender->sendMessage(KnownTranslationFactory::pocketmine_command_version_operatingSystem(TextFormat::GREEN . Utils::getOS() . TextFormat::RESET));
+			$jitText = $jitMode === null ? "No disponible" : ($jitMode === 0 ? "Desactivado" : "Activado");
+
+			$sender->sendMessage(TextFormat::DARK_AQUA . "╔══════════════════════════════════════╗");
+			$sender->sendMessage(TextFormat::AQUA . "║           R Y X M C  C O R E          ║");
+			$sender->sendMessage(TextFormat::DARK_AQUA . "╠══════════════════════════════════════╣");
+			$sender->sendMessage(TextFormat::WHITE . "║  Servidor: " . TextFormat::AQUA . VersionInfo::NAME . TextFormat::WHITE . "                  ║");
+			$sender->sendMessage(TextFormat::WHITE . "║  Versión:  " . $versionColor . VersionInfo::VERSION()->getFullVersion() . TextFormat::WHITE . "              ║");
+			$sender->sendMessage(TextFormat::WHITE . "║  Autor:    " . TextFormat::GOLD . "DevPapo" . TextFormat::WHITE . "                       ║");
+			$sender->sendMessage(TextFormat::WHITE . "║  Plataforma: " . TextFormat::GREEN . "Minecraft Bedrock" . TextFormat::WHITE . "       ║");
+			$sender->sendMessage(TextFormat::WHITE . "║  Bedrock:  " . TextFormat::GREEN . ProtocolInfo::MINECRAFT_VERSION_NETWORK . TextFormat::WHITE . " (protocolo " . ProtocolInfo::CURRENT_PROTOCOL . ") ║");
+			$sender->sendMessage(TextFormat::WHITE . "║  PHP:      " . TextFormat::GREEN . PHP_VERSION . TextFormat::WHITE . "                         ║");
+			$sender->sendMessage(TextFormat::WHITE . "║  Sistema:  " . TextFormat::GREEN . Utils::getOS() . TextFormat::WHITE . "                     ║");
+			$sender->sendMessage(TextFormat::WHITE . "║  OPcache JIT: " . TextFormat::GREEN . $jitText . TextFormat::WHITE . "                 ║");
+			$sender->sendMessage(TextFormat::WHITE . "║  Build:    " . TextFormat::GRAY . VersionInfo::GIT_HASH() . TextFormat::WHITE . " ║");
+			$sender->sendMessage(TextFormat::DARK_AQUA . "╚══════════════════════════════════════╝");
 		}else{
 			$pluginName = implode(" ", $args);
 			$exactPlugin = $sender->getServer()->getPluginManager()->getPlugin($pluginName);
