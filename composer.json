@@ -115,11 +115,5 @@
          "@php build/codegen/pocketmine-yml-property-consts.php",
          "@php build/codegen/registry-interface.php src generated"
       ]
-   },
-   "repositories": [
-      {
-         "type": "vcs",
-         "url":  "https://github.com/QXRND/BedrockData-1.git"
-      }
-   ]
+   }
 }
