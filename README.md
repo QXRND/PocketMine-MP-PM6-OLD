@@ -73,3 +73,18 @@ If you're developing PMMP plugins, check out [PMMP Studio](https://marketplace.v
 This project is licensed under **LGPL-3.0**, inherited unchanged from the upstream project. Please see the [LICENSE](/LICENSE) file for details.
 
 SyntaxStudios, NetherGamesMC and pmmp/PocketMine are not affiliated with Mojang. All brands and trademarks belong to their respective owners. This software is not Mojang-approved, nor associated with Mojang.
+
+## Enlaces de RyxMC / QXRND
+
+| Recurso | Enlace |
+|---|---|
+| Código fuente editable | [QXRND/PocketMine-MP-PM6](https://github.com/QXRND/PocketMine-MP-PM6) |
+| Egg de Pterodactyl | [QXRND/PocketMine-MP-Egg](https://github.com/QXRND/PocketMine-MP-Egg) |
+| Release RyxMC PM6 | [ryxmc-26.44](https://github.com/QXRND/PocketMine-MP-PM6/releases/tag/ryxmc-26.44) |
+| Descargar PHAR | [PocketMine-MP.phar](https://github.com/QXRND/PocketMine-MP-PM6/releases/download/ryxmc-26.44/PocketMine-MP.phar) |
+
+El egg descarga el release `ryxmc-26.44` cuando se selecciona `PM6`. Las futuras versiones de PM6 pueden publicarse en este mismo repositorio y después enlazarse desde el egg.
+
+Autor de la distribución: DevPapo  
+Soporte: admin@scon.host  
+Discord: https://discord.gg/qhUXn72rGB
