@@ -141,7 +141,8 @@ use function file_put_contents;
 use function filemtime;
 use function fopen;
 use function get_class;
-use function gettype;
+use function getmypid;
+use function hrtime;
 use function ini_set;
 use function is_array;
 use function is_dir;
@@ -244,7 +245,7 @@ class Server{
 
 	/** Counts the ticks since the server start */
 	private int $tickCounter = 0;
-	private float $nextTick = 0;
+	private int $nextTick = 0;
 	/** @var float[] */
 	private array $tickAverage;
 	/** @var float[] */
@@ -1806,7 +1807,7 @@ class Server{
 	}
 
 	private function tickProcessor() : void{
-		$this->nextTick = microtime(true);
+		$this->nextTick = hrtime(true);
 
 		while($this->isRunning){
 			$this->tick();
@@ -1917,8 +1918,8 @@ class Server{
 	 * Tries to execute a server tick
 	 */
 	private function tick() : void{
-		$tickTime = microtime(true);
-		if(($tickTime - $this->nextTick) < -0.025){ //Allow half a tick of diff
+		$tickTime = hrtime(true);
+		if(($tickTime - $this->nextTick) < -25_000_000){ //Allow half a tick of diff
 			return;
 		}
 
@@ -1983,8 +1984,8 @@ class Server{
 
 		Timings::$serverTick->stopTiming();
 
-		$now = microtime(true);
-		$totalTickTimeSeconds = $now - $tickTime + ($this->tickSleeper->getNotificationProcessingTime() / 1_000_000_000);
+		$now = hrtime(true);
+		$totalTickTimeSeconds = ($now - $tickTime) / 1_000_000_000 + ($this->tickSleeper->getNotificationProcessingTime() / 1_000_000_000);
 		$this->currentTPS = min(self::TARGET_TICKS_PER_SECOND, 1 / max(0.001, $totalTickTimeSeconds));
 		$this->currentUse = min(1, $totalTickTimeSeconds / self::TARGET_SECONDS_PER_TICK);
 
@@ -1995,10 +1996,10 @@ class Server{
 		$this->useAverage[$idx] = $this->currentUse;
 		$this->tickSleeper->resetNotificationProcessingTime();
 
-		if(($this->nextTick - $tickTime) < -1){
+		if(($this->nextTick - $tickTime) < -1_000_000_000){
 			$this->nextTick = $tickTime;
 		}else{
-			$this->nextTick += self::TARGET_SECONDS_PER_TICK;
+			$this->nextTick += self::TARGET_NANOSECONDS_PER_TICK;
 		}
 	}
 
