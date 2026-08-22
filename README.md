@@ -80,10 +80,10 @@ SyntaxStudios, NetherGamesMC and pmmp/PocketMine are not affiliated with Mojang.
 |---|---|
 | Código fuente editable | [QXRND/PocketMine-MP-PM6](https://github.com/QXRND/PocketMine-MP-PM6) |
 | Egg de Pterodactyl | [QXRND/PocketMine-MP-Egg](https://github.com/QXRND/PocketMine-MP-Egg) |
-| Release PM6 1.26.44 | [qxrnd-26.44.3](https://github.com/QXRND/PocketMine-MP-PM6/releases/tag/qxrnd-26.44.3) |
-| Descargar PHAR | [PocketMine-MP.phar](https://github.com/QXRND/PocketMine-MP-PM6/releases/download/qxrnd-26.44.3/PocketMine-MP.phar) |
+| Release PM6 1.26.44 | [qxrnd-26.44.4](https://github.com/QXRND/PocketMine-MP-PM6/releases/tag/qxrnd-26.44.4) |
+| Descargar PHAR | [PocketMine-MP.phar](https://github.com/QXRND/PocketMine-MP-PM6/releases/download/qxrnd-26.44.4/PocketMine-MP.phar) |
 
-El egg descarga el release `qxrnd-26.44.3` cuando se selecciona `PM6`. Las futuras versiones de PM6 pueden publicarse en este mismo repositorio y después enlazarse desde el egg.
+El egg descarga el release `qxrnd-26.44.4` cuando se selecciona `PM6`. Las futuras versiones de PM6 pueden publicarse en este mismo repositorio y después enlazarse desde el egg.
 
 Autor de la distribución: DevPapo  
 Soporte: admin@scon.host  
