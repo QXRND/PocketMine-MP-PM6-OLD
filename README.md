@@ -1,101 +1,108 @@
-# End of support announcement
+# QXRND - PocketMine-MP PM6
 
-Hello all,
+![Platform](https://img.shields.io/badge/platform-Minecraft%20Bedrock-55C2E6)
+![API](https://img.shields.io/badge/API-6.0.0-2F81F7)
+![Protocol](https://img.shields.io/badge/protocol-2168-6F42C1)
+![Runtime](https://img.shields.io/badge/PHP-8.3-777BB4)
 
-As some of you may know, @driesboy recently decided to leave Minecraft behind as he pursues other interests. While I wish him the best, unfortunately, this now means that no one is left on the team willing to do updates for new Minecraft versions.
+QXRND - PocketMine-MP PM6 is a downstream PocketMine-MP distribution targeting the PM6 server API and Minecraft Bedrock 1.26.44. It extends the PocketMine-MP ecosystem with a fixed Bedrock protocol target, QXRND release engineering, custom operational output, and a Pterodactyl-oriented PHAR distribution.
 
-We've assembled some [documentation](https://doc.pmmp.io/en/rtfd/developers/internals-docs/updating-minecraft-protocol.html) on the update process to help anyone who wants to make a fork to continue updating PM themselves. However, no further updates will be provided by the PMMP team.
+This repository is not an official upstream PocketMine-MP release. It is not affiliated with Mojang, Microsoft, or the PocketMine-MP maintainers.
 
-I want to say a huge thank you for the outstanding support of the Lifeboat Network for supporting the development of the project financially these last few years.
-While they could've hired us to go closed-source and kept everything for themselves, they instead agreed to let us share the work we were doing with the public community with no strings attached, and didn't even ask for any recognition in return. Their generosity has allowed many servers to flourish over the last few years.
+## Release profile
 
-A huge thank you is also owed to the members of the PMMP team, past and present, including developers, community moderators, and code reviewers. It has taken a huge amount of unpaid voluntary work by many people to keep this project going for so long, work that has often been taken for granted by the community.
-
-I would also like to thank those who have supported me on Patreon, however small the amount. You guys have been truly generous, by paying to support a project that you didn't have to, for almost nothing in return except a fancy Discord role.
-
-Finally, thank you to you, the community, for using PocketMine-MP and making cool things with it, reporting bugs, making pull requests, and trying to make the world a better place.
-
-Peace out,
-Dylan / dktapps / the black cat
-
----
-
-<p align="center">
-	<a href="https://github.com/SyntaxStudiosRE">
-		<picture>
-			<source srcset="https://raw.githubusercontent.com/pmmp/PocketMine-MP/stable/.github/readme/pocketmine-dark-rgb.gif" media="(prefers-color-scheme: dark)">
-			<img src="https://raw.githubusercontent.com/pmmp/PocketMine-MP/stable/.github/readme/pocketmine-rgb.gif" loading="eager" />
-		</picture>
-	</a><br>
-	<b>SyntaxStudios' fork of PocketMine-MP — a highly customisable server software for Minecraft: Bedrock Edition written in PHP</b>
-</p>
-
-<p align="center">
-	<a href="https://github.com/SyntaxStudiosRE/PocketMine-MP/actions/workflows/main.yml"><img src="https://github.com/SyntaxStudiosRE/PocketMine-MP/actions/workflows/main.yml/badge.svg" alt="CI" /></a>
-	<a href="https://github.com/SyntaxStudiosRE/PocketMine-MP/releases/latest"><img alt="GitHub release (latest SemVer)" src="https://img.shields.io/github/v/release/SyntaxStudiosRE/PocketMine-MP?label=release&sort=semver"></a>
-</p>
-
-## What is this?
-This is [SyntaxStudios](https://github.com/SyntaxStudiosRE)' maintained fork of **PocketMine-MP**, a highly customisable server software for Minecraft: Bedrock Edition, built from scratch in PHP.
-
-We maintain this fork to power our own Bedrock servers (including **Legacy**). It's based on [NetherGamesMC's multi-protocol fork](https://github.com/NetherGamesMC/PocketMine-MP), which in turn descends from the original [pmmp/PocketMine-MP](https://github.com/pmmp/PocketMine-MP).
-
-- 🧩 **Powerful plugin API** - extend and customise gameplay as you see fit
-- 🌐 **Multi-world support** - offer a more varied game experience to players without transferring them to other server nodes
-- 🏎️ **Performance** - get 100+ players onto one server (depending on hardware and plugins)
-- 🔀 **Multi-protocol** - built on NetherGamesMC's multi-protocol base, extended by us with **native support for Bedrock 1.26.40/42 (protocol 2168)** running simultaneously alongside 1.26.20-33 (975/1001) and 1.21.111 (844) - no proxy layer involved
-
-## Why we're sharing this
-When Bedrock 1.26.40 shipped, none of the multi-protocol PMMP forks we depend on had support for it yet, and pmmp/PocketMine-MP itself had already been archived. Rather than run a translation proxy in front of an older server build, we added native 2168 support directly into this fork - encoding fixes, entity/inventory/skin handling, and the packet-timing quirks specific to that client version, all reverse-engineered against the official Bedrock protocol docs and cross-checked against independent implementations (CloudburstMC/Geyser, BetterAltay).
-
-We're publishing that work because it plugs a real gap in the PMMP fork ecosystem - as far as we've found, no other multi-version fork combines 844/975/1001/2168 in the same running server - and because we'd rather see it benefit other server operators than sit unused in a private repo.
-
-## :x: PocketMine-MP is NOT a vanilla Minecraft server software.
-**It is poorly suited to hosting vanilla survival servers.**
-It doesn't have many features from the vanilla game, such as vanilla world generation, redstone, mob AI, and various other things.
-
-## Attribution & lineage
-This project would not exist without the work of the original **PMMP team** (in particular `dktapps` and `shoghicp`) and the **NetherGamesMC** development team, who maintain the multi-protocol fork this repository is based on.
-
-`pmmp/PocketMine-MP` was archived on 2026-07-09 after the team announced an end of support, having left [documentation on the protocol update process](https://doc.pmmp.io/en/rtfd/developers/internals-docs/updating-minecraft-protocol.html) for anyone wishing to continue the work. NetherGamesMC's fork remains actively maintained and is what this repository tracks.
-
-Maintained by [Giovany Sosa](https://github.com/GiovanySosa) for SyntaxStudios.
-
-## Building & Contributing
-This fork is primarily maintained for SyntaxStudios' own infrastructure, but it's public so others can use or build on the protocol work. See [BUILDING.md](BUILDING.md) for build instructions.
-
-If you're developing PMMP plugins, check out [PMMP Studio](https://marketplace.visualstudio.com/items?itemName=GiovanySosa.pmmp-studio), a VS Code extension for PocketMine-MP plugin development.
-
-## Running the server
-`PocketMine-MP.phar` **will not run on a stock PHP install.** Like upstream PMMP, it needs a PHP build with several non-default extensions (`pmmpthread`, `chunkutils2`, `leveldb`, `morton`, `encoding`, `crypto`, among others) that aren't available as regular PECL/OS packages. Use one of [pmmp/PHP-Binaries](https://github.com/pmmp/PHP-Binaries/releases)' precompiled builds (PHP 8.1-8.5, Linux/Windows/macOS) - they're compiled from the same PHP fork this project depends on, we don't maintain a separate one. Point `start.sh`/`start.cmd`/`start.ps1` at that binary instead of your system PHP.
-
-## Licensing information
-This project is licensed under **LGPL-3.0**, inherited unchanged from the upstream project. Please see the [LICENSE](/LICENSE) file for details.
-
-SyntaxStudios, NetherGamesMC and pmmp/PocketMine are not affiliated with Mojang. All brands and trademarks belong to their respective owners. This software is not Mojang-approved, nor associated with Mojang.
-
-## Enlaces de QXRND - PocketMine-MP PM6
-
-| Recurso | Enlace |
+| Component | Value |
 |---|---|
-| Código fuente editable | [QXRND/PocketMine-MP-PM6](https://github.com/QXRND/PocketMine-MP-PM6) |
-| Egg de Pterodactyl | [QXRND/PocketMine-MP-Egg](https://github.com/QXRND/PocketMine-MP-Egg) |
-| Release PM6 API 6.0.0 / 1.26.44 | [qxrnd-26.44.8](https://github.com/QXRND/PocketMine-MP-PM6/releases/tag/qxrnd-26.44.8) |
-| Descargar PHAR | [PocketMine-MP.phar](https://github.com/QXRND/PocketMine-MP-PM6/releases/download/qxrnd-26.44.8/PocketMine-MP.phar) |
+| Distribution | QXRND - PocketMine-MP PM6 |
+| PocketMine-MP API line | 6.0.0 |
+| Bedrock network version | 1.26.44 |
+| Bedrock protocol | 2168 |
+| PHP runtime | PHP 8.3, x86_64 |
+| Stable release | [`qxrnd-26.44`](https://github.com/QXRND/PocketMine-MP-PM6/releases/tag/qxrnd-26.44) |
+| Distribution asset | [`PocketMine-MP.phar`](https://github.com/QXRND/PocketMine-MP-PM6/releases/download/qxrnd-26.44/PocketMine-MP.phar) |
+| Author and maintainer | **DevPapo** |
 
-El egg descarga el release `qxrnd-26.44.8` cuando se selecciona `PM6`. Las futuras versiones de PM6 pueden publicarse en este mismo repositorio y después enlazarse desde el egg.
+## Upstream lineage and design boundaries
 
-## Gamemode shortcuts
+PM6 retains the PocketMine-MP server architecture and API conventions: plugin lifecycle, command registration, permission resolution, scheduler behavior, world management, RakNet transport, resource-pack negotiation, and the main server tick loop. QXRND changes are maintained as downstream distribution work and should not be interpreted as upstream guarantees.
 
-The following shortcuts are available in PM6:
+The protocol and Bedrock data layer is pinned to protocol 2168 and the 1.26.44 network version. API-level compatibility and packet-level compatibility are separate concerns. Plugins that depend on internal packet classes, private serializer methods, NBT implementation details, or historical Bedrock identifiers require explicit integration testing.
 
-| Command | Gamemode |
+## QXRND modifications
+
+The PM6 distribution includes the following downstream functionality:
+
+- Minecraft Bedrock 1.26.44 and protocol 2168 support.
+- QXRND branding in server metadata, startup output, version information, and crash reports.
+- English QXRND output for `/ver`, `/about`, and `/status`.
+- Discord support in `/ver` and `/about`; `/status` intentionally omits the support link.
+- Quick gamemode aliases: `/gma`, `/gmsp`, `/gmc`, and `/gms` for Adventure, Spectator, Creative, and Survival.
+- Gamemode aliases using the normal `/gamemode` permission nodes rather than a separate permission namespace.
+- Configurable `/say` prefix through `settings.say-prefix`, defaulting to `QXRND`.
+- Minimal PHAR packaging to reduce temporary disk amplification during Pterodactyl extraction.
+- A stable, release-pinned PHAR distribution named `PocketMine-MP.phar`.
+
+## Runtime requirements
+
+The published build requires a 64-bit Linux environment with PHP 8.3 and the extensions supplied by the PMMP-compatible PHP binary distribution. The QXRND Pterodactyl Egg is the recommended deployment path because it installs the expected runtime and invokes the PHAR through `bin/php7/bin/php`.
+
+Online-mode deployments require outbound access for Xbox Live authentication and Bedrock key retrieval. UDP port exposure, firewall policy, DNS, filesystem permissions, and host-level resource limits remain operator responsibilities.
+
+## Installation
+
+Download the stable asset and execute it with the matching PHP runtime:
+
+```bash
+curl -fL -o PocketMine-MP.phar \
+  https://github.com/QXRND/PocketMine-MP-PM6/releases/download/qxrnd-26.44/PocketMine-MP.phar
+php8.3 PocketMine-MP.phar --no-wizard
+```
+
+For Pterodactyl, import [`egg-pmmp.json`](https://github.com/QXRND/PocketMine-MP-Egg/blob/main/egg-pmmp.json), select `PM6` in the `VERSION` variable, and use **Reinstall Server** when replacing an existing installation. The egg installs the PHP runtime and retrieves the PHAR from the fixed PM6 release URL.
+
+## Configuration
+
+The generated `pocketmine.yml` supports:
+
+```yaml
+settings:
+  say-prefix: "QXRND"
+```
+
+The setting controls the prefix emitted by `/say`. Existing installations may require the key to be added manually under `settings`.
+
+## Build and packaging
+
+The repository includes its Composer dependency graph and the build configuration used to produce the distribution PHAR. A minimal distribution build can be invoked with:
+
+```bash
+composer install --no-interaction
+RYXMC_MINIMAL_PHAR=1 composer run make-server --no-interaction
+```
+
+The build output is `PocketMine-MP.phar`. Minimal packaging excludes unnecessary historical Bedrock data to reduce extraction-time disk usage; it does not remove the data required by the target protocol.
+
+## Plugin and protocol compatibility
+
+PM6 plugins should target the documented PM6 API and avoid private implementation details. Plugins that construct packets, register packet listeners, manipulate NBT, or assume a particular item/block registry should be tested against protocol 2168.
+
+Production validation should cover authentication, resource-pack negotiation, inventory transactions, entity metadata, block-state translation, custom packet handlers, and world persistence.
+
+## Release and update policy
+
+PM6 is intentionally pinned by the Pterodactyl Egg to the stable release `qxrnd-26.44`. Small source or configuration changes are consolidated into the existing release asset instead of creating a new release for every change. If the PM6 protocol or API target changes, publish a deliberate new release and update the egg URL explicitly.
+
+## Support and distribution links
+
+| Resource | Link |
 |---|---|
-| `gma` | Adventure |
-| `gmsp` | Spectator |
-| `gmc` | Creative |
-| `gms` | Survival |
+| Source repository | [QXRND/PocketMine-MP-PM6](https://github.com/QXRND/PocketMine-MP-PM6) |
+| Stable release | [`qxrnd-26.44`](https://github.com/QXRND/PocketMine-MP-PM6/releases/tag/qxrnd-26.44) |
+| Direct PHAR download | [`PocketMine-MP.phar`](https://github.com/QXRND/PocketMine-MP-PM6/releases/download/qxrnd-26.44/PocketMine-MP.phar) |
+| Pterodactyl Egg | [QXRND/PocketMine-MP-Egg](https://github.com/QXRND/PocketMine-MP-Egg) |
+| Technical support and invitation | [QXRND Discord](https://discord.gg/qhUXn72rGB) |
+| Upstream lineage | [pmmp/PocketMine-MP](https://github.com/pmmp/PocketMine-MP) |
 
-Autor de la distribución: DevPapo  
-Soporte: admin@scon.host  
-Discord: https://discord.gg/qhUXn72rGB
+## Credits and legal notice
+
+The QXRND downstream distribution, branding, release engineering, and compatibility work are maintained and published by **DevPapo**. PocketMine-MP is the upstream project from which this distribution is derived. Minecraft, Minecraft Bedrock, and related marks belong to their respective owners. This project is neither affiliated with nor endorsed by Mojang or Microsoft.
