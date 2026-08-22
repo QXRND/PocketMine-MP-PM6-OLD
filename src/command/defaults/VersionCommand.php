@@ -60,9 +60,9 @@ class VersionCommand extends VanillaCommand{
 				$sender->sendMessage(TextFormat::GRAY . "About this server");
 				$sender->sendMessage(TextFormat::BLUE . "------------------------------");
 				$sender->sendMessage(TextFormat::AQUA . "Name      " . TextFormat::WHITE . "> " . TextFormat::AQUA . VersionInfo::NAME);
-				$sender->sendMessage(TextFormat::AQUA . "Version   " . TextFormat::WHITE . "> " . $versionColor . VersionInfo::VERSION()->getFullVersion());
+				$sender->sendMessage(TextFormat::AQUA . "API       " . TextFormat::WHITE . "> " . $versionColor . "6.0.0 (PM6)");
 				$sender->sendMessage(TextFormat::AQUA . "Author    " . TextFormat::WHITE . "> " . TextFormat::GOLD . "DevPapo");
-				$sender->sendMessage(TextFormat::AQUA . "Minecraft  " . TextFormat::WHITE . "> " . TextFormat::GREEN . ProtocolInfo::MINECRAFT_VERSION_NETWORK);
+				$sender->sendMessage(TextFormat::AQUA . "Minecraft " . TextFormat::WHITE . "> " . TextFormat::GREEN . ProtocolInfo::MINECRAFT_VERSION_NETWORK);
 				$sender->sendMessage(TextFormat::AQUA . "Protocol  " . TextFormat::WHITE . "> " . TextFormat::GREEN . ProtocolInfo::CURRENT_PROTOCOL);
 				$sender->sendMessage(TextFormat::AQUA . "Discord   " . TextFormat::WHITE . "> " . TextFormat::AQUA . VersionInfo::DISCORD_URL);
 				$sender->sendMessage(TextFormat::BLUE . "------------------------------");
@@ -76,7 +76,7 @@ class VersionCommand extends VanillaCommand{
 			$sender->sendMessage(TextFormat::GRAY . "Server information");
 			$sender->sendMessage(TextFormat::BLUE . "------------------------------");
 			$sender->sendMessage(TextFormat::AQUA . "Server    " . TextFormat::WHITE . "> " . TextFormat::AQUA . VersionInfo::NAME);
-			$sender->sendMessage(TextFormat::AQUA . "Version   " . TextFormat::WHITE . "> " . $versionColor . VersionInfo::VERSION()->getFullVersion());
+			$sender->sendMessage(TextFormat::AQUA . "API       " . TextFormat::WHITE . "> " . $versionColor . "6.0.0 (PM6)");
 			$sender->sendMessage(TextFormat::AQUA . "Author    " . TextFormat::WHITE . "> " . TextFormat::GOLD . "DevPapo");
 			$sender->sendMessage(TextFormat::AQUA . "Platform  " . TextFormat::WHITE . "> " . TextFormat::GREEN . "Minecraft Bedrock");
 			$sender->sendMessage(TextFormat::AQUA . "Bedrock   " . TextFormat::WHITE . "> " . TextFormat::GREEN . ProtocolInfo::MINECRAFT_VERSION_NETWORK . TextFormat::GRAY . " (protocol " . ProtocolInfo::CURRENT_PROTOCOL . ")");
