@@ -130,7 +130,6 @@ class StatusCommand extends VanillaCommand{
 			}
 
 			$sender->sendMessage(TextFormat::BLUE . "------------------------------");
-			$sender->sendMessage(TextFormat::DARK_AQUA . "Support: " . TextFormat::AQUA . VersionInfo::DISCORD_URL);
 
 			return true;
 	}
