@@ -159,12 +159,9 @@ function preparePharCache(string $tmpPath, string $pharPath) : string{
 	return convertPharToTar($tmpName, $pharPath);
 }
 
-$tmpDir = preparePharCacheDirectory();
-cleanupPharCache($tmpDir);
-echo "Preparing PocketMine-MP.phar decompressed cache...\n";
-$start = hrtime(true);
-$cacheName = preparePharCache($tmpDir, __FILE__);
-echo "Cache ready at $cacheName in " . number_format((hrtime(true) - $start) / 1e9, 2) . "s\n";
-
-define('pocketmine\ORIGINAL_PHAR_PATH', __FILE__);
-require 'phar://' . str_replace(DIRECTORY_SEPARATOR, '/', $cacheName) . '/src/PocketMine.php';
+// QXRND low-disk bootstrap: load directly from the compressed PHAR instead of
+// converting it to an uncompressed TAR in /tmp or beside the source archive.
+// The conversion can require several times the PHAR size and may corrupt the
+// archive when Pterodactyl applies a small disk quota.
+define('pocketmine\\ORIGINAL_PHAR_PATH', __FILE__);
+require 'phar://' . str_replace(DIRECTORY_SEPARATOR, '/', __FILE__) . '/src/PocketMine.php';
