@@ -85,6 +85,17 @@ SyntaxStudios, NetherGamesMC and pmmp/PocketMine are not affiliated with Mojang.
 
 El egg descarga el release `qxrnd-26.44.5` cuando se selecciona `PM6`. Las futuras versiones de PM6 pueden publicarse en este mismo repositorio y después enlazarse desde el egg.
 
+## Gamemode shortcuts
+
+The following shortcuts are available in PM6:
+
+| Command | Gamemode |
+|---|---|
+| `gma` | Adventure |
+| `gmsp` | Spectator |
+| `gmc` | Creative |
+| `gms` | Survival |
+
 Autor de la distribución: DevPapo  
 Soporte: admin@scon.host  
 Discord: https://discord.gg/qhUXn72rGB
