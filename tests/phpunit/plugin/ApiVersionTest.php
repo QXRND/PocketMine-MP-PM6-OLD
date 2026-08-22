@@ -45,6 +45,10 @@ class ApiVersionTest extends TestCase{
 		yield ["3.0.0-ALPHA2", "3.0.0-ALPHA1", true]; //at the time these weren't actually compatible, but these are just test samples.
 		yield ["3.0.0-ALPHA1", "3.0.0-ALPHA1", true];
 		yield ["3.0.0-ALPHA1", "4.0.0-ALPHA1", false];
+		yield ["6.0.0", "5.0.0", true]; // QXRND PM6 compatibility bridge for API 5 plugins
+		yield ["6.0.0", "5.44.5", true];
+		yield ["6.0.0", "6.0.0", true];
+		yield ["6.0.0", "4.0.0", false];
 	}
 
 	/**

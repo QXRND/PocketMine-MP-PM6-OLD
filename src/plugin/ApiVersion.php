@@ -44,19 +44,24 @@ final class ApiVersion{
 			$version = new VersionString($versionStr);
 			//Format: majorVersion.minorVersion.patch (3.0.0)
 			//    or: majorVersion.minorVersion.patch-devBuild (3.0.0-alpha1)
-			if($version->getBaseVersion() !== $myVersion->getBaseVersion()){
-				if($version->getMajor() !== $myVersion->getMajor()){
-					continue;
-				}
+				if($version->getBaseVersion() !== $myVersion->getBaseVersion()){
+					if($version->getMajor() !== $myVersion->getMajor()){
+						// QXRND PM6 intentionally allows API 5 plugins to load. This is a
+						// loading compatibility bridge, not a guarantee that removed or
+						// changed APIs are emulated at runtime.
+						if(!($myVersion->getMajor() === 6 && $version->getMajor() === 5)){
+							continue;
+						}
+					}else{
+						if($version->getMinor() > $myVersion->getMinor()){ //If the plugin requires new API features, being backwards compatible
+							continue;
+						}
 
-				if($version->getMinor() > $myVersion->getMinor()){ //If the plugin requires new API features, being backwards compatible
-					continue;
+						if($version->getMinor() === $myVersion->getMinor() && $version->getPatch() > $myVersion->getPatch()){ //If the plugin requires bug fixes in patches, being backwards compatible
+							continue;
+						}
+					}
 				}
-
-				if($version->getMinor() === $myVersion->getMinor() && $version->getPatch() > $myVersion->getPatch()){ //If the plugin requires bug fixes in patches, being backwards compatible
-					continue;
-				}
-			}
 
 			return true;
 		}
