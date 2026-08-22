@@ -53,20 +53,37 @@ class VersionCommand extends VanillaCommand{
 	public function execute(CommandSender $sender, string $commandLabel, array $args){
 		if(count($args) === 0){
 			$versionColor = VersionInfo::IS_DEVELOPMENT_BUILD ? TextFormat::YELLOW : TextFormat::GREEN;
+			$isAbout = strtolower($commandLabel) === "about";
+
+			if($isAbout){
+				$sender->sendMessage(TextFormat::DARK_AQUA . "QXRND - PocketMine-MP" . TextFormat::WHITE . " ABOUT");
+				$sender->sendMessage(TextFormat::GRAY . "About this server");
+				$sender->sendMessage(TextFormat::BLUE . "------------------------------");
+				$sender->sendMessage(TextFormat::AQUA . "Name      " . TextFormat::WHITE . "> " . TextFormat::AQUA . VersionInfo::NAME);
+				$sender->sendMessage(TextFormat::AQUA . "Version   " . TextFormat::WHITE . "> " . $versionColor . VersionInfo::VERSION()->getFullVersion());
+				$sender->sendMessage(TextFormat::AQUA . "Author    " . TextFormat::WHITE . "> " . TextFormat::GOLD . "DevPapo");
+				$sender->sendMessage(TextFormat::AQUA . "Minecraft  " . TextFormat::WHITE . "> " . TextFormat::GREEN . ProtocolInfo::MINECRAFT_VERSION_NETWORK);
+				$sender->sendMessage(TextFormat::AQUA . "Protocol  " . TextFormat::WHITE . "> " . TextFormat::GREEN . ProtocolInfo::CURRENT_PROTOCOL);
+				$sender->sendMessage(TextFormat::AQUA . "Discord   " . TextFormat::WHITE . "> " . TextFormat::AQUA . VersionInfo::DISCORD_URL);
+				$sender->sendMessage(TextFormat::BLUE . "------------------------------");
+				$sender->sendMessage(TextFormat::GRAY . "QXRND - PocketMine-MP support");
+				return true;
+			}
+
 			$jitMode = Utils::getOpcacheJitMode();
 			$jitText = $jitMode === null ? "Unavailable" : ($jitMode === 0 ? "Disabled" : "Enabled");
-
-			$sender->sendMessage(TextFormat::DARK_AQUA . "✦ " . TextFormat::AQUA . "QXRND - PocketMine-MP" . TextFormat::WHITE . " Network");
-			$sender->sendMessage(TextFormat::GRAY . "  Server information");
+			$sender->sendMessage(TextFormat::DARK_AQUA . "QXRND - PocketMine-MP" . TextFormat::WHITE . " VERSION");
+			$sender->sendMessage(TextFormat::GRAY . "Server information");
 			$sender->sendMessage(TextFormat::BLUE . "------------------------------");
 			$sender->sendMessage(TextFormat::AQUA . "Server    " . TextFormat::WHITE . "> " . TextFormat::AQUA . VersionInfo::NAME);
 			$sender->sendMessage(TextFormat::AQUA . "Version   " . TextFormat::WHITE . "> " . $versionColor . VersionInfo::VERSION()->getFullVersion());
 			$sender->sendMessage(TextFormat::AQUA . "Author    " . TextFormat::WHITE . "> " . TextFormat::GOLD . "DevPapo");
-			$sender->sendMessage(TextFormat::AQUA . "Platform  " . TextFormat::WHITE . " > " . TextFormat::GREEN . "Minecraft Bedrock");
+			$sender->sendMessage(TextFormat::AQUA . "Platform  " . TextFormat::WHITE . "> " . TextFormat::GREEN . "Minecraft Bedrock");
 			$sender->sendMessage(TextFormat::AQUA . "Bedrock   " . TextFormat::WHITE . "> " . TextFormat::GREEN . ProtocolInfo::MINECRAFT_VERSION_NETWORK . TextFormat::GRAY . " (protocol " . ProtocolInfo::CURRENT_PROTOCOL . ")");
 			$sender->sendMessage(TextFormat::AQUA . "PHP       " . TextFormat::WHITE . "> " . TextFormat::GREEN . PHP_VERSION);
 			$sender->sendMessage(TextFormat::AQUA . "System    " . TextFormat::WHITE . "> " . TextFormat::GREEN . Utils::getOS());
 			$sender->sendMessage(TextFormat::AQUA . "OPcache   " . TextFormat::WHITE . "> " . TextFormat::GREEN . "JIT " . $jitText);
+			$sender->sendMessage(TextFormat::AQUA . "Discord   " . TextFormat::WHITE . "> " . TextFormat::AQUA . VersionInfo::DISCORD_URL);
 			$sender->sendMessage(TextFormat::BLUE . "------------------------------");
 			$sender->sendMessage(TextFormat::GRAY . "Build " . TextFormat::DARK_GRAY . substr(VersionInfo::GIT_HASH(), 0, 12));
 			$sender->sendMessage(TextFormat::DARK_AQUA . "QXRND - PocketMine-MP " . TextFormat::GRAY . "- developed by " . TextFormat::GOLD . "DevPapo");
