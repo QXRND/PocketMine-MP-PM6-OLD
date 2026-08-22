@@ -84,7 +84,9 @@ The build output is `PocketMine-MP.phar`. Minimal packaging excludes unnecessary
 
 ## Plugin and protocol compatibility
 
-PM6 plugins should target the documented PM6 API and avoid private implementation details. Plugins that construct packets, register packet listeners, manipulate NBT, or assume a particular item/block registry should be tested against protocol 2168.
+PM6 accepts plugins declaring either the API 5.x.x or API 6.x.x compatibility line. API 6 plugins remain the native target. API 5 loading is provided as a QXRND compatibility bridge so that plugins with compatible public API usage can run without changing their metadata.
+
+This bridge applies to plugin loadability validation; it does not recreate removed methods, changed event contracts, or private implementation details from API 5. Plugins that construct packets, register packet listeners, manipulate NBT, depend on internal classes, or assume a particular item/block registry require explicit integration testing. A plugin that loads successfully can still fail at runtime if it relies on an API 5 behavior removed or changed in API 6.
 
 Production validation should cover authentication, resource-pack negotiation, inventory transactions, entity metadata, block-state translation, custom packet handlers, and world persistence.
 
